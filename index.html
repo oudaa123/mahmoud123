@@ -27,7 +27,11 @@ h3{font-size:18px;margin:22px 4px 8px;font-weight:700}
 .sub{color:var(--muted);font-size:14px}
 
 /* ==== header ==== */
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 4px}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:8px 2px 4px;flex-wrap:wrap}
+.hright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hbtn{width:44px;height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);padding:0}
+.hbtn svg{width:22px;height:22px}
+.hbtn:active{transform:translateY(1px)}
 .brand{font-size:26px;font-weight:800;letter-spacing:-.3px}
 .brand span{color:var(--accent)}
 .cashpill{
@@ -55,6 +59,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
   cursor:pointer;min-height:44px
 }
 .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:560px){.tab .lbl-long{display:none}}
 
 /* ==== month row ==== */
 .monthrow{display:flex;align-items:center;gap:10px;margin:4px 2px 12px}
@@ -246,7 +251,15 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px}
       <div class="brand">مصاريف<span>ي</span></div>
       <div class="sub" id="syncFlag">البيانات محفوظة على الجهاز</div>
     </div>
-    <div class="cashpill">في جيبك <b id="cashTop">0</b> ج.م<div class="cashsub" id="cashSub">دخل 0 − مصروف 0</div></div>
+    <div class="hright">
+      <button class="hbtn" data-view="report" type="button" title="التقرير" aria-label="التقرير">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      </button>
+      <button class="hbtn" data-view="settings" type="button" title="الإعدادات" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <div class="cashpill">في جيبك <b id="cashTop">0</b> ج.م<div class="cashsub" id="cashSub">دخل 0 − مصروف 0</div></div>
+    </div>
   </header>
 
   <div class="banner hidden" id="demoBanner">
@@ -263,7 +276,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px}
     <button class="tab" data-view="people">الناس</button>
     <button class="tab" data-view="jameya">الجمعية</button>
     <button class="tab" data-view="goals">خططي</button>
-    <button class="tab" data-view="home">الشقة والجواز</button>
+    <button class="tab" data-view="home">الشقة<span class="lbl-long"> والجواز</span></button>
     <button class="tab" data-view="report">التقرير</button>
     <button class="tab" data-view="settings">الإعدادات</button>
   </nav>
@@ -394,14 +407,18 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px}
 
       <div class="panel">
         <h3 style="margin-top:0">المزامنة مع جوجل شيت</h3>
-        <p class="hint" style="margin-top:0">تحط رابط المزامنة وكلمة السر اللي كتبتها في السكربت، وتقدر تشتغل من الموبايل والكمبيوتر على نفس البيانات.</p>
+        <p class="hint" style="margin-top:0">الرابط متعبّي جاهز لوحده. كل اللي عليك تكتب كلمة السر اللي في سطر <span dir="ltr">TOKEN</span> في السكربت، وتضغط «احفظ البيانات».</p>
+        <div class="banner hidden" id="envWarn"></div>
         <div class="field">
           <label for="syncUrl">رابط المزامنة</label>
           <input id="syncUrl" type="url" inputmode="url" dir="ltr" style="text-align:left" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+          <div class="hint" style="margin:6px 2px 0">الرابط متعبّي جاهز — مش محتاج تغيّره.</div>
+          <div class="hint" style="margin:4px 2px 0">الرابط وكلمة السر بيتحفظوا على الجهاز ده بس، فلو فتحت البرنامج من جهاز تاني اكتب كلمة السر مرة واحدة.</div>
         </div>
         <div class="field">
           <label for="syncToken">كلمة السر</label>
           <input id="syncToken" type="text" dir="ltr" style="text-align:left" placeholder="زي ما كتبتها في السكربت" autocomplete="off" spellcheck="false">
+          <div class="hint" style="margin:6px 2px 0" id="tokenHint">لو البرنامج متظبط جوه، الخانة دي بتفضل فاضية ومش محتاج تكتب فيها حاجة.</div>
         </div>
         <div class="row2">
           <button class="btn ghost" id="saveSync">احفظ البيانات</button>
@@ -437,12 +454,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px}
   </main>
 </div>
 <script>
-var DEFAULT_URL='https://script.google.com/macros/s/AKfycbzjvuvXwDzQPHRcqkReutbOFPCF4M7wakfZlOvE-aRMwJjZJkgHQeyTLkGUpGyV6BWdeA/exec';
-var DEFAULT_TOKEN='010065';
 (function(){
 'use strict';
 
 var LS='masareef_v2';
+/* رابط النشر بتاع السكربت — متعبّي جاهز. لو حبيت تغيّره، اكتبه في الإعدادات وهيتحفظ. */
+var DEFAULT_URL='https://script.google.com/macros/s/AKfycbzjvuvXwDzQPHRcqkReutbOFPCF4M7wakfZlOvE-aRMwJjZJkgHQeyTLkGUpGyV6BWdeA/exec';
+/* كلمة السر المتظبطة جوه البرنامج — تفضل فاضية إلا لو المستخدم عايز البرنامج يزامن لوحده من غير ما يكتبها */
+var DEFAULT_TOKEN='010065';
 var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var PCATS=['أكل وشرب','مواصلات','فواتير (كهربا وغاز)','إيجار','بضاعة المحل','صحة','تعليم','خروجات','موبايل وإنترنت','مصاريف البيت','هدوم','هدايا ومناسبات','أخرى'];
 var PP='شخص:';
@@ -458,7 +477,10 @@ function iso(d){var m=('0'+(d.getMonth()+1)).slice(-2),y=('0'+d.getDate()).slice
 function today(){return iso(new Date());}
 function curMonth(){return today().slice(0,7);}
 function mk(d){return String(d||'').slice(0,7);}
-function monthLabel(k){var p=String(k).split('-');if(p.length<2)return k;return MONTHS[(+p[1])-1]+' '+p[0];}
+/* m ممكن تكون '2026-12' أو 'all' (كل الشهور) أو فاضية (يعني الكل كمان) */
+function inMonth(d,m){return !m||m==='all'||mk(d)===m;}
+function allMonths(m){return m==='all';}
+function monthLabel(k){if(k==='all')return 'كل الشهور';var p=String(k).split('-');if(p.length<2)return k;return MONTHS[(+p[1])-1]+' '+p[0];}
 function num(n){n=+n;return isFinite(n)?n:0;}
 function money(n){return (Math.round(num(n)*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});}
 function pct(a,b){if(!b)return 0;return Math.max(0,Math.min(100,Math.round(a/b*100)));}
@@ -584,9 +606,9 @@ function load(){
 function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){flash('المتصفح رافض يحفظ — جرّب تفتح الملف من مكان تاني');}}
 
 /* ---------- حسابات ---------- */
-function byMonth(arr,m){return arr.filter(function(r){return mk(r.date)===m;});}
+function byMonth(arr,m){return arr.filter(function(r){return inMonth(r.date,m);});}
 function sum(arr){return arr.reduce(function(t,r){return t+num(r.amount);},0);}
-function sumSec(arr,sec,m){return sum(arr.filter(function(r){return r.section===sec&&(!m||mk(r.date)===m);}));}
+function sumSec(arr,sec,m){return sum(arr.filter(function(r){return r.section===sec&&inMonth(r.date,m);}));}
 function monthsList(){
   var set={};set[curMonth()]=1;if(state.month)set[state.month]=1;
   state.expenses.concat(state.incomes).forEach(function(r){if(r.date)set[mk(r.date)]=1;});
@@ -783,7 +805,9 @@ function handleQuick(ev){
   }else if(t==='expense'){
     payload.cat=el.cat.value||'أخرى';
   }else if(t==='home'){
-    var item=String(el.item.value||'').replace(/:/g,'').trim();
+    /* el.item بيرجع دالة الـcollection نفسها مش الخانة، فبنقرا الخانة بالـid */
+    var itemEl=f.querySelector('#q-item');
+    var item=String((itemEl&&itemEl.value)||'').replace(/:/g,'').trim();
     if(!item){flash('اكتب بند الشقة');try{el.item.focus();}catch(e){}return;}
     payload.cat=item;
   }else{
@@ -805,7 +829,12 @@ function handleQuick(ev){
   }
   var cam=$('q-photo-cam'),lib=$('q-photo-lib');
   var photo=(cam&&cam.files&&cam.files[0])||(lib&&lib.files&&lib.files[0])||null;
-  save();closeQuick();renderAll();flash(rec?'اتعدل':'اتسجل');autoSync();
+  var jm=mk(date),jumped=false;
+  if(!allMonths(state.month)&&state.month!==jm){state.month=jm;jumped=true;}
+  save();closeQuick();renderAll();
+  if(jumped)flash((rec?'اتعدلت في ':'اتسجلت في ')+monthLabel(jm));
+  else flash(rec?'اتعدل':'اتسجل');
+  autoSync();
   if(photo&&target)uploadPhoto(target,photo,isIncome?'income':'expenses');
 }
 
@@ -931,7 +960,9 @@ function renderTop(){
   if(cs)cs.textContent='دخل '+money(allIn())+' − مصروف '+money(allOut());
   var p=pendingCount(),f=$('syncFlag');
   if(p){f.textContent='فيه '+p+' تغييرات لسه ما اترفعتش للشيت';}
-  else if(state.sync.url){f.textContent='متزامن مع الشيت'+(state.lastSync?' · آخر مرة '+shortDate(iso(new Date(state.lastSync))):'');}
+  else if(!syncCfg().token){f.textContent='الرابط جاهز — فاضل تكتب كلمة السر في الإعدادات';}
+  else if(!(state.sync||{}).token&&DEFAULT_TOKEN){f.textContent='متظبط جوه البرنامج'+(state.lastSync?' · آخر مزامنة '+shortDate(iso(new Date(state.lastSync))):'');}
+  else if(syncCfg().url){f.textContent='متزامن مع الشيت'+(state.lastSync?' · آخر مرة '+shortDate(iso(new Date(state.lastSync))):'');}
   else{f.textContent='البيانات محفوظة على الجهاز';}
   $('demoBanner').className=state.demo?'banner':'banner hidden';
   var c2=$('btnClearDemo2');if(c2)c2.className=state.demo?'btn ghost':'btn ghost hidden';
@@ -947,15 +978,16 @@ function renderTop(){
 }
 function renderMonthSel(){
   var list=monthsList();
-  if(!state.month||list.indexOf(state.month)<0)state.month=curMonth();
+  if(state.month!=='all'&&(!state.month||list.indexOf(state.month)<0))state.month=curMonth();
   var sel=$('monthSel');
-  sel.innerHTML=monthsList().map(function(k){return '<option value="'+k+'">'+monthLabel(k)+'</option>';}).join('');
+  sel.innerHTML='<option value="all">كل الشهور</option>'
+    +list.map(function(k){return '<option value="'+k+'">'+monthLabel(k)+'</option>';}).join('');
   sel.value=state.month;
 }
 function collect(sec,m){
   var out=[];
-  state.incomes.forEach(function(r){if(r.section===sec&&mk(r.date)===m)out.push({type:'in',r:r});});
-  state.expenses.forEach(function(r){if(r.section===sec&&mk(r.date)===m)out.push({type:'out',r:r});});
+  state.incomes.forEach(function(r){if(r.section===sec&&inMonth(r.date,m))out.push({type:'in',r:r});});
+  state.expenses.forEach(function(r){if(r.section===sec&&inMonth(r.date,m))out.push({type:'out',r:r});});
   out.sort(function(a,b){if(a.r.date===b.r.date)return (b.r.updated_at||0)-(a.r.updated_at||0);return a.r.date<b.r.date?1:-1;});
   return out;
 }
@@ -978,8 +1010,8 @@ function recKind(type,r){
   if(r.section==='home')return {k:'الشقة',d:(r.cat||'')};
   return {k:'مصروف',d:(r.cat||'مصروف')};
 }
-function recordsTable(items){
-  if(!items.length)return '<div class="panel empty">مفيش حركات في الشهر ده. اضغط واحد من الأزرار اللي فوق وسجل أول حركة.</div>';
+function recordsTable(items,all){
+  if(!items.length)return '<div class="panel empty">'+(all?'مفيش حركات مسجلة لسه.':'مفيش حركات في الشهر ده.')+' اضغط واحد من الأزرار اللي فوق وسجل أول حركة.</div>';
   var rows=items.map(function(it){
     var r=it.r,isIn=it.type==='in',tbl=isIn?'incomes':'expenses',kk=recKind(it.type,r);
     return '<tr>'
@@ -995,14 +1027,14 @@ function recordsTable(items){
 }
 
 function renderMain(){
-  var m=state.month;
+  var m=state.month,all=allMonths(m);
   var inc=sumSec(state.incomes,'personal',m),exp=sumSec(state.expenses,'personal',m),net=inc-exp;
-  var fromPeople=sum(state.incomes.filter(function(r){return personOfRec('in',r)&&mk(r.date)===m;}));
+  var fromPeople=sum(state.incomes.filter(function(r){return personOfRec('in',r)&&inMonth(r.date,m);}));
   $('cards-main').innerHTML=
-    cardNum('دخل الشهر',inc,'g',fromPeople>0?('منه <span class="n">'+money(fromPeople)+'</span> ج.م من الناس (دين عليّا)'):'')+
-    cardNum('مصروف الشهر',exp,'r')+
+    cardNum(all?'إجمالي الداخل':'دخل الشهر',inc,'g',fromPeople>0?('منه <span class="n">'+money(fromPeople)+'</span> ج.م من الناس (دين عليّا)'):'')+
+    cardNum(all?'إجمالي الخارج':'مصروف الشهر',exp,'r')+
     cardNum('الصافي',net,net<0?'r':'a');
-  $('list-main').innerHTML=recordsTable(collect('personal',m));
+  $('list-main').innerHTML=recordsTable(collect('personal',m),all);
 }
 
 function renderPeople(){
@@ -1015,9 +1047,14 @@ function renderPeople(){
     var b=balText(p.bal);
     var extra='';
     if(p.bal<0){
-      var d=daysSince(debtStartDate(p.name));
+      var st=debtStartDate(p.name),d=daysSince(st);
       extra='<div class="sub2" style="color:#8f3a31;font-weight:700">'+ageText(d)+' على الفلوس دي</div>'
+        +(st?('<div class="sub2">من '+shortDate(st)+'</div>'):'')
         +'<div class="grow2"><span class="sub2">فكرني:</span>'+remindSelect(p.name)+'</div>';
+    }else if(p.bal>0){
+      var st2=debtStartDatePos(p.name),d2=daysSince(st2);
+      extra='<div class="sub2" style="color:#8f3a31;font-weight:700">'+ageText(d2)+' وانت لسه مدفعتهوش</div>'
+        +(st2?('<div class="sub2">من '+shortDate(st2)+'</div>'):'');
     }
     return '<div class="person">'
       +'<div class="info"><div class="nm">'+esc(p.name)+'</div>'
@@ -1068,14 +1105,15 @@ function budgetRows(){
 }
 
 function renderReport(){
-  var m=state.month;
+  var m=state.month,all=allMonths(m);
+  var anchor=all?curMonth():m;   /* في وضع كل الشهور، المقارنة بتلف حوالين الشهر الحالي */
   var inc=sumSec(state.incomes,'personal',m)+sumSec(state.incomes,'home',m);
   var exp=sumSec(state.expenses,'personal',m)+sumSec(state.expenses,'home',m);
   var homeExp=sumSec(state.expenses,'home',m),perExp=exp-homeExp,net=inc-exp;
   var ps=peopleSummary();
-  var fromPeople=sum(state.incomes.filter(function(r){return personOfRec('in',r)&&mk(r.date)===m;}));
+  var fromPeople=sum(state.incomes.filter(function(r){return personOfRec('in',r)&&inMonth(r.date,m);}));
   $('cards-report').innerHTML=
-    cardNum('الداخل في '+monthLabel(m),inc,'g',fromPeople>0?('منه <span class="n">'+money(fromPeople)+'</span> ج.م من الناس (دين عليّا)'):'')+
+    cardNum(all?'الداخل كله':'الداخل في '+monthLabel(m),inc,'g',fromPeople>0?('منه <span class="n">'+money(fromPeople)+'</span> ج.م من الناس (دين عليّا)'):'')+
     cardNum('الخارج',exp,'r',homeExp?('للشقة <span class="n">'+money(homeExp)+'</span> · لمصاريفك <span class="n">'+money(perExp)+'</span>'):'')+
     cardNum('الصافي',net,net<0?'r':'a')+
     cardNum('الكاش في جيبك',cashNow(),'b',state.cashDate?'آخر تحديث '+shortDate(state.cashDate):'لسه ما سجلتهوش')+
@@ -1083,22 +1121,22 @@ function renderReport(){
     cardNum('إجمالي اللي عليا للناس',ps.theirs,'r');
 
   var months=[];
-  for(var i=5;i>=0;i--)months.push(monthShift(m,-i));
+  for(var i=5;i>=0;i--)months.push(monthShift(anchor,-i));
   var data=months.map(function(k){
     var i2=sumSec(state.incomes,'personal',k)+sumSec(state.incomes,'home',k);
     var e2=sumSec(state.expenses,'personal',k)+sumSec(state.expenses,'home',k);
     return {k:k,inc:i2,exp:e2,net:i2-e2};
-  }).filter(function(d){return d.k===m||d.inc>0||d.exp>0;});
+  }).filter(function(d){return d.k===anchor||d.inc>0||d.exp>0;});
   var rows='<div class="cmp"><div class="h">الشهر</div><div class="h">داخل</div><div class="h">خارج</div><div class="h">الصافي</div></div>';
   data.forEach(function(d){
-    rows+='<div class="cmp'+(d.k===m?' cur':'')+'">'
+    rows+='<div class="cmp'+(all?'':(d.k===anchor?' cur':''))+'">'
       +'<div class="nm">'+monthLabel(d.k)+'</div>'
       +'<div class="v" data-label="داخل" style="color:var(--green)"><span class="n">'+money(d.inc)+'</span></div>'
       +'<div class="v" data-label="خارج" style="color:var(--red)"><span class="n">'+money(d.exp)+'</span></div>'
       +'<div class="v" data-label="الصافي" style="color:'+(d.net<0?'var(--red)':'var(--accent)')+'"><span class="n">'+money(d.net)+'</span></div>'
       +'</div>';
   });
-  $('cmpList').innerHTML=rows+'<div class="hint">كل الأرقام بالجنيه. الشهر المختار متعلم بلون مختلف.</div>';
+  $('cmpList').innerHTML=rows+'<div class="hint">كل الأرقام بالجنيه. '+(all?'المقارنة بآخر ٦ شهور.':'الشهر المختار متعلم بلون مختلف.')+'</div>';
 
   var byCat={};
   byMonth(state.expenses,m).forEach(function(r){
@@ -1115,8 +1153,8 @@ function renderReport(){
     }).join('')+'<div class="hint">النسب من إجمالي مصروفات الشهر (مصاريفي والشقة والدفع للناس).</div>';
   }
 
-  var inv=state.expenses.filter(function(r){return mk(r.date)===m&&r.img;}).map(function(r){return {r:r,type:'out'};})
-    .concat(state.incomes.filter(function(r){return mk(r.date)===m&&r.img;}).map(function(r){return {r:r,type:'in'};}));
+  var inv=state.expenses.filter(function(r){return inMonth(r.date,m)&&r.img;}).map(function(r){return {r:r,type:'out'};})
+    .concat(state.incomes.filter(function(r){return inMonth(r.date,m)&&r.img;}).map(function(r){return {r:r,type:'in'};}));
   if(!inv.length){$('reportInvoices').innerHTML='<div class="empty">مفيش صور فواتير في الشهر ده. لما تصور فاتورة مع المصروف هتلاقيها هنا.</div>';}
   else{
     $('reportInvoices').innerHTML=inv.map(function(it){
@@ -1141,10 +1179,10 @@ function renderReport(){
   var known={};state.budgets.forEach(function(b){known[b.name]=1;});
   var hrows='';
   state.budgets.forEach(function(b){
-    var v=sum(state.expenses.filter(function(r){return r.section==='home'&&r.cat===b.name&&mk(r.date)===m;}));
+    var v=sum(state.expenses.filter(function(r){return r.section==='home'&&r.cat===b.name&&inMonth(r.date,m);}));
     if(v>0)hrows+='<div class="rrow"><div class="h"><span class="nm">'+esc(b.name)+'</span><span class="vl"><span class="n">'+money(v)+'</span> ج.م</span></div></div>';
   });
-  var other=sum(state.expenses.filter(function(r){return r.section==='home'&&!known[r.cat]&&mk(r.date)===m;}));
+  var other=sum(state.expenses.filter(function(r){return r.section==='home'&&!known[r.cat]&&inMonth(r.date,m);}));
   if(other>0)hrows+='<div class="rrow"><div class="h"><span class="nm">من غير بند</span><span class="vl"><span class="n">'+money(other)+'</span> ج.م</span></div></div>';
   $('reportHome').innerHTML=(homeExp?hrows+'<div class="hint">إجمالي الشقة في '+monthLabel(m)+': <b>'+money(homeExp)+' ج.م</b></div>'
     :'<div class="empty">مفيش مصاريف شقة في الشهر ده.</div>');
@@ -1283,7 +1321,9 @@ function renderGoals(){
   $('goalsCompare').innerHTML=goalsCompareHTML(totReq);
 }
 function avg3(){
-  var m=state.month,inc=0,exp=0,n=0;
+  var m=state.month;
+  if(allMonths(m))m=curMonth();
+  var inc=0,exp=0,n=0;
   for(var i=0;i<3;i++){
     var k=monthShift(m,-i);
     var a=sumSec(state.incomes,'personal',k)+sumSec(state.incomes,'home',k);
@@ -1353,6 +1393,17 @@ function debtStartDate(name){
     if(bal>=0)start='';
   });
   return bal<0?start:'';
+}
+/* نفس الحكاية بالعكس: من امتى وإنت اللي عليه فلوس */
+function debtStartDatePos(name){
+  var rows=personTx(name),bal=0,start='';
+  rows.forEach(function(r){
+    var before=bal;
+    bal+=(r.type==='in'?r.amount:-r.amount);
+    if(before>=0&&bal>0)start=r.date;
+    if(bal<=0)start='';
+  });
+  return bal>0?start:'';
 }
 function daysSince(d){
   if(!d)return 0;
@@ -1425,22 +1476,40 @@ function renderSettingsState(){
       +'<div class="rrow"><div class="h"><span class="nm">الباقي في جيبك</span><span class="vl"><span class="n">'+money(tin-tout)+'</span> ج.م</span></div></div>';
   }
   if($('syncUrl')&&document.activeElement!==$('syncUrl'))$('syncUrl').value=state.sync.url||DEFAULT_URL;
-  if($('syncToken')&&document.activeElement!==$('syncToken'))$('syncToken').value=state.sync.token||DEFAULT_TOKEN;
+  if($('syncToken')&&document.activeElement!==$('syncToken'))$('syncToken').value=state.sync.token||'';
+  var ew=$('envWarn');
+  if(ew){var note=envNote();ew.className=note?'banner':'banner hidden';if(note)ew.textContent=note;}
   var st=$('syncStatus');
   if(!st)return;
   var p=pendingCount();
-  if(!syncCfg().token){st.className='syncstate';st.textContent='الرابط متظبط. محتاج كلمة السر بس — اكتبها واضغط «احفظ البيانات».';}
+  if(!syncCfg().token){st.className='syncstate warn';st.textContent='الرابط متعبّي جاهز. فاضل بس تكتب كلمة السر واضغط «احفظ البيانات».';}
+  else if(!(state.sync||{}).token&&DEFAULT_TOKEN){st.className='syncstate ok';st.textContent='متظبط جوه البرنامج — مش محتاج تكتب حاجة. جرّب «زامن دلوقتي»'+(state.lastSync?(' · آخر مزامنة '+shortDate(iso(new Date(state.lastSync)))):'');}
   else if(p){st.className='syncstate warn';st.textContent='مربوط. فيه '+p+' تغييرات لسه ما اترفعتش — اضغط «زامن دلوقتي»'+(state.lastSync?(' · آخر مزامنة '+shortDate(iso(new Date(state.lastSync)))):'');}
   else{st.className='syncstate ok';st.textContent='كله متزامن'+(state.lastSync?(' · آخر مزامنة '+shortDate(iso(new Date(state.lastSync)))):'');}
 }
 function saveSyncCfg(){
-  state.sync={url:($('syncUrl').value||'').trim(),token:($('syncToken').value||'').trim()};
+  state.sync={url:($('syncUrl').value||'').trim()||DEFAULT_URL,token:($('syncToken').value||'').trim()};
   save();renderAll();
-  flash(state.sync.url?'اتحفظت بيانات المزامنة':'لسه محتاج رابط المزامنة');
+  flash(state.sync.token?'اتحفظت بيانات المزامنة':'الرابط متعبّي جاهز — فاضل كلمة السر');
 }
 
 /* ---------- المزامنة ---------- */
-function syncCfg(){var c=state.sync||{url:'',token:''};var u=String(c.url||'').trim();if(!u||u.indexOf('/macros/s/')<0||u.indexOf('/exec')<0){u=(typeof DEFAULT_URL!=='undefined'?DEFAULT_URL:'');}var t=String(c.token||'').trim();if(!t&&typeof DEFAULT_TOKEN!=='undefined'){t=DEFAULT_TOKEN;}return {url:u,token:t};}
+function syncCfg(){
+  var s=state.sync||{};
+  var u=String(s.url||'').trim()||DEFAULT_URL;
+  return {url:u,token:String(s.token||'').trim()||DEFAULT_TOKEN};
+}
+/* هل البرنامج مفتوح من متصفح جوه تطبيق أو من ملف على الجهاز؟ */
+function envNote(){
+  var ua=navigator.userAgent||'';
+  if(/FBAN|FBAV|FB_IAB|Instagram|Line\/|Telegram|Twitter|MicroMessenger|WhatsApp|Snapchat|TikTok/i.test(ua)){
+    return 'إنت فاتح البرنامج جوه تطبيق. اقفل الصفحة وافتحها من كروم أو سفاري — التطبيقات دي بتمنع الاتصال بجوجل شيت.';
+  }
+  if(location.protocol==='file:'){
+    return 'البرنامج مفتوح من ملف على الجهاز. لو المزامنة مش شغالة، افتحه من كروم أو سفاري.';
+  }
+  return '';
+}
 function pendingCount(){
   var n=0;
   ['expenses','incomes','budgets'].forEach(function(k){state[k].forEach(function(r){if(r.dirty&&!r.demo)n++;});});
@@ -1583,8 +1652,10 @@ function doPull(){
 function testConn(){
   var cfg=syncCfg();
   var box=$('testOut');
+  var env=envNote();
+  var head='بستخدم الرابط:\n'+cfg.url+(!cfg.token?'\n\n(كلمة السر فاضية — اكتبها الأول)':'')+(env?'\n\n'+env:'');
   if(!cfg.url){setStatus('حط رابط المزامنة الأول','err');return;}
-  if(box){box.className='codebox';box.textContent='بيبعت تجربة للشيت...';}
+  if(box){box.className='codebox';box.textContent=head+'\n\nبيبعت تجربة للشيت...';}
   var u=cfg.url+((cfg.url.indexOf('?')>-1)?'&':'?')+'token='+encodeURIComponent(cfg.token||'')+'&action=ping';
   fetch(u,{method:'GET'}).then(function(r){
     return r.text().then(function(t){return {status:r.status,text:t};});
@@ -1592,13 +1663,28 @@ function testConn(){
     var t=String(res.text||'');
     var ok=false,parsed=null;
     try{parsed=JSON.parse(t);ok=(parsed&&parsed.ok===true);}catch(e){}
-    if(box){box.className='codebox';box.textContent='حالة الرد: '+res.status+'\n'+t.slice(0,700);}
-    if(ok){setStatus('الاتصال شغال وكلمة السر صح — الشيت بيرد','ok');clearSyncError();}
-    else if(parsed&&parsed.error){setStatus('الشيت رد: '+parsed.error,'err');}
-    else{setStatus('الرد مش JSON — ده غالبًا صفحة تسجيل دخول جوجل أو صفحة خطأ. بص على الرد تحت','err');}
+    var line=head+'\n\nحالة الرد: '+res.status+'\n';
+    if(!ok){
+      if(box){box.className='codebox';box.textContent=line+t.slice(0,700);}
+      if(parsed&&parsed.error){setStatus('الشيت رد: '+parsed.error,'err');}
+      else{setStatus('الرد مش JSON — ده غالبًا صفحة تسجيل دخول جوجل أو صفحة خطأ. بص على الرد تحت','err');}
+      return null;
+    }
+    /* الرابط بيرد — نجرب نبعت بيانات فعلًا (POST) */
+    if(box){box.className='codebox';box.textContent=line+t.slice(0,400)+'\n\nالرابط بيرد. بنجرب نبعت بيانات...';}
+    return req(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:cfg.token,action:'push',ops:[]})})
+      .then(function(j){
+        if(box){box.className='codebox';box.textContent=line+t.slice(0,400)+'\n\nرد الإرسال: '+JSON.stringify(j).slice(0,300);}
+        setStatus('الاتصال شغال في الاتجاهين — الشيت بيرد ويستقبل','ok');clearSyncError();
+      })
+      .catch(function(e){
+        if(box){box.className='codebox';box.textContent=line+t.slice(0,400)+'\n\nالقراءة شغالة لكن الإرسال اترفض: '+e.message+'\nيعني الرابط سليم والمتصفح رفض الإرسال (CORS). ابعتلي صورة الشاشة دي.';}
+        setStatus('القراءة شغالة بس الإرسال مرفوض من المتصفح','err');
+      });
   }).catch(function(e){
-    if(box){box.className='codebox';box.textContent='ما وصلناش للشيت خالص: '+e.message+'\n(غالبًا الرابط غلط، أو مقطوع منه حاجة، أو النت واقف)';}
-    setStatus('ما وصلناش للشيت: '+e.message,'err');
+    var msg='المتصفح ما وصلش للرابط خالص ('+(e&&e.message?e.message:'فشل')+').\nالرابط نفسه سليم — اتأكد إن النشر مفتوح للكل: Apps Script ← Deploy ← Manage deployments ← Who has access = Anyone.\nولو إنت فاتح البرنامج جوه تطبيق، افتحه من كروم أو سفاري.';
+    if(box){box.className='codebox';box.textContent=head+'\n\n'+msg+(env?'\n\n'+env:'');}
+    setStatus('ما وصلناش للشيت: '+(e&&e.message?e.message:'فشل'),'err');
   });
 }
 function doSync(){
