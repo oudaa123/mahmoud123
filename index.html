@@ -448,6 +448,18 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:26px}
         <p class="hint">النسخة الاحتياطية بتنقل بياناتك بين الموبايل والكمبيوتر لو النت قطع أو الشيت مش مربوط.</p>
       </div>
 
+      <div class="panel" style="border:1px solid #e8b4ae">
+        <h3 style="margin-top:0;color:#8f3a31">امسح كل البيانات</h3>
+        <p class="hint" style="margin-top:0;color:#8f3a31;font-weight:700">هيمسح كل حاجة من الموبايل ومن الشيت، ومفيش رجوع.</p>
+        <div class="field">
+          <label for="wipeCode">اكتب كلمة السر عشان تتأكد</label>
+          <input id="wipeCode" type="text" dir="ltr" style="text-align:left" placeholder="كلمة السر" autocomplete="off" spellcheck="false">
+        </div>
+        <button class="btn red full" id="btnWipe" type="button">امسح كل البيانات</button>
+        <button class="btn ghost full hidden" id="btnWipeLocal" type="button" style="margin-top:8px">امسح من الموبايل بس</button>
+        <div class="syncstate" id="wipeStatus"></div>
+      </div>
+
       <footer>البرنامج شغال من غير نت. بياناتك محفوظة في المتصفح، والمزامنة اختيارية.</footer>
     </section>
 
@@ -792,12 +804,18 @@ function handleQuick(ev){
   var date=(el.date.value||today()).slice(0,10);
   var note=(el.note.value||'').trim();
   var isIncome=(t==='collect'||t==='income'||t==='jameyaRecv');
-  var payload={};
+  var payload={},jameyaHit='';
   if(t==='collect'||t==='pay'){
     var person=String(el.person.value||'').replace(/:/g,'').trim();
     if(!person){flash('اكتب اسم الشخص');try{el.person.focus();}catch(e){}return;}
-    ensurePerson(person);
-    if(t==='collect')payload.src=PP+person; else payload.cat=PP+person;
+    if(findJameya(person)){
+      /* الاسم ده اسم جمعية — يتحسب قسط جمعية مش حساب شخص */
+      jameyaHit=person;
+      if(t==='collect')payload.src=JP+person; else payload.cat=JP+person;
+    }else{
+      ensurePerson(person);
+      if(t==='collect')payload.src=PP+person; else payload.cat=PP+person;
+    }
   }else if(t==='jameya'||t==='jameyaRecv'){
     var jn=String((el.jameya&&el.jameya.value)||'').trim();
     if(!jn){flash('اختار الجمعية الأول');return;}
@@ -832,7 +850,8 @@ function handleQuick(ev){
   var jm=mk(date),jumped=false;
   if(!allMonths(state.month)&&state.month!==jm){state.month=jm;jumped=true;}
   save();closeQuick();renderAll();
-  if(jumped)flash((rec?'اتعدلت في ':'اتسجلت في ')+monthLabel(jm));
+  if(jameyaHit)flash('اتحسبت قسط جمعية — '+jameyaHit+(jumped?(' · '+monthLabel(jm)):''));
+  else if(jumped)flash((rec?'اتعدلت في ':'اتسجلت في ')+monthLabel(jm));
   else flash(rec?'اتعدل':'اتسجل');
   autoSync();
   if(photo&&target)uploadPhoto(target,photo,isIncome?'income':'expenses');
@@ -1581,6 +1600,56 @@ function setStatus(msg,cls){
   st.className='syncstate'+(cls?(' '+cls):'');
   st.textContent=msg;
 }
+/* ---------- مسح كل البيانات ---------- */
+function wipeSay(msg,cls){var el=$('wipeStatus');if(el){el.className='syncstate'+(cls?(' '+cls):'');el.textContent=msg;}}
+function wipeLocalOnly(){
+  var sync=state.sync;
+  state=blank();
+  state.sync=sync||{url:'',token:''};
+  state.month=curMonth();
+  state.demo=false;state.demoVer=3;state.demoCleared=true;
+  state.tomb=[];state.lastSync=0;
+  save();renderAll();
+  if($('wipeCode'))$('wipeCode').value='';
+}
+function wipeAll(){
+  var code=String(($('wipeCode')&&$('wipeCode').value)||'').trim();
+  var cfg=syncCfg();
+  if($('btnWipeLocal'))$('btnWipeLocal').className='btn ghost full hidden';
+  if(!code){wipeSay('اكتب كلمة السر الأول — مفيش حاجة اتمسحت','err');flash('اكتب كلمة السر الأول');return;}
+  if(code!==cfg.token){wipeSay('كلمة السر غلط — مفيش حاجة اتمسحت','err');flash('كلمة السر غلط — مفيش حاجة اتمسحت');return;}
+  var now=Date.now(),ops=[];
+  state.expenses.forEach(function(r){ops.push({op:'delete',table:'expenses',id:r.id,updated_at:now});});
+  state.incomes.forEach(function(r){ops.push({op:'delete',table:'income',id:r.id,updated_at:now});});
+  state.budgets.forEach(function(r){ops.push({op:'delete',table:'apartment_items',id:r.id,updated_at:now});});
+  state.tomb.forEach(function(t){ops.push({op:'delete',table:t.table,id:t.id,updated_at:now});});
+  ops.push({op:'setting',key:'people',value:'[]',updated_at:now});
+  ops.push({op:'setting',key:'jameya',value:'[]',updated_at:now});
+  ops.push({op:'setting',key:'goals',value:'[]',updated_at:now});
+  ops.push({op:'setting',key:'reminders',value:'{}',updated_at:now});
+  ops.push({op:'setting',key:'cash',value:'0',updated_at:now});
+  ops.push({op:'setting',key:'cash_date',value:today(),updated_at:now});
+  if(!cfg.url||!cfg.token){
+    wipeLocalOnly();
+    wipeSay('اتمسح من الموبايل بس — الشيت مش مربوط فما اتمسحش','warn');
+    flash('اتمسح من الموبايل بس — الشيت ما اتمسحش');
+    switchView('main');return;
+  }
+  wipeSay('بيمسح من الشيت ومن الموبايل...','');
+  req(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:cfg.token,action:'push',ops:ops})})
+    .then(function(j){
+      if(!j||!j.ok)throw new Error((j&&j.error)||'الشيت رفض الطلب');
+      wipeLocalOnly();
+      wipeSay('اتمسح كله — من الموبايل ومن الشيت','ok');
+      flash('اتمسح كله');
+      switchView('main');
+    })
+    .catch(function(e){
+      wipeSay('ما اتمسحش حاجة: '+(e&&e.message?e.message:e)+' — بياناتك زي ما هي. لو الشيت مش مربوط خالص، اضغط «امسح من الموبايل بس»','err');
+      flash('ما اتمسحش حاجة — جرّب تاني');
+      if($('btnWipeLocal'))$('btnWipeLocal').className='btn ghost full';
+    });
+}
 function req(url,opts){
   opts=opts||{};
   var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
@@ -1876,6 +1945,14 @@ function init(){
   $('btnPull').addEventListener('click',doPull);
   $('btnPush').addEventListener('click',doPushAll);
   $('btnTest').addEventListener('click',testConn);
+  $('btnWipe').addEventListener('click',wipeAll);
+  $('btnWipeLocal').addEventListener('click',function(){
+    wipeLocalOnly();
+    if($('btnWipeLocal'))$('btnWipeLocal').className='btn ghost full hidden';
+    wipeSay('اتمسح من الموبايل بس — الشيت ما اتمسحش','warn');
+    flash('اتمسح من الموبايل بس — الشيت ما اتمسحش');
+    switchView('main');
+  });
   $('btnCsv').addEventListener('click',exportCsv);
   $('btnBackup').addEventListener('click',exportBackup);
   $('restoreFile').addEventListener('change',function(){restoreFrom(this.files&&this.files[0]);this.value='';});
